@@ -1,0 +1,30 @@
+name: Gerar instalador Windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador-arena-lob
+          path: dist/*.exe
+      - name: Publicar no link de download (Releases)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: instalador
+          name: Arena LOB - Instalador Windows
+          make_latest: true
+          files: dist/ArenaLOB-Setup.exe
