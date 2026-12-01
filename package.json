@@ -1,0 +1,19 @@
+{
+  "name": "arena-lob-desktop",
+  "productName": "Arena LOB",
+  "version": "1.0.0",
+  "description": "Arena LOB - sistema desktop com impressão direta",
+  "main": "main.js",
+  "author": "Jardel",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --x64 --publish never" },
+  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "br.com.arenalob.app",
+    "productName": "Arena LOB",
+    "artifactName": "ArenaLOB-Setup.${ext}",
+    "files": ["main.js", "preload.js", "offline.html"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Arena LOB" }
+  }
+}
